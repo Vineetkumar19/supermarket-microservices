@@ -1,0 +1,1135 @@
+{
+  "info": {
+    "name": "Supermarket",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "grocery-service",
+      "item": [
+        {
+          "name": "1 Create Milk (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{grocery_url}}/api/groceries",
+              "host": [
+                "{{grocery_url}}"
+              ],
+              "path": [
+                "api",
+                "groceries"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Milk\",\n  \"category\": \"Dairy\",\n  \"price\": 55.0,\n  \"unit\": \"L\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2 Create Rice (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{grocery_url}}/api/groceries",
+              "host": [
+                "{{grocery_url}}"
+              ],
+              "path": [
+                "api",
+                "groceries"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Rice\",\n  \"category\": \"Grains\",\n  \"price\": 80.5,\n  \"unit\": \"KG\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3 List active (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{grocery_url}}/api/groceries",
+              "host": [
+                "{{grocery_url}}"
+              ],
+              "path": [
+                "api",
+                "groceries"
+              ]
+            }
+          }
+        },
+        {
+          "name": "4 Filter by category (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{grocery_url}}/api/groceries?category=dairy",
+              "host": [
+                "{{grocery_url}}"
+              ],
+              "path": [
+                "api",
+                "groceries"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "dairy"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "5 Get by id (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{grocery_url}}/api/groceries/1",
+              "host": [
+                "{{grocery_url}}"
+              ],
+              "path": [
+                "api",
+                "groceries",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "6 Update price (200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{grocery_url}}/api/groceries/1",
+              "host": [
+                "{{grocery_url}}"
+              ],
+              "path": [
+                "api",
+                "groceries",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Milk\",\n  \"category\": \"Dairy\",\n  \"price\": 60.0,\n  \"unit\": \"L\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "7 Duplicate name (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{grocery_url}}/api/groceries",
+              "host": [
+                "{{grocery_url}}"
+              ],
+              "path": [
+                "api",
+                "groceries"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"milk\",\n  \"category\": \"Dairy\",\n  \"price\": 10,\n  \"unit\": \"L\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "8 Invalid body (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{grocery_url}}/api/groceries",
+              "host": [
+                "{{grocery_url}}"
+              ],
+              "path": [
+                "api",
+                "groceries"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"category\": \"Dairy\",\n  \"price\": -5,\n  \"unit\": \"BOX\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "9 Soft delete (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{grocery_url}}/api/groceries/2",
+              "host": [
+                "{{grocery_url}}"
+              ],
+              "path": [
+                "api",
+                "groceries",
+                "2"
+              ]
+            }
+          }
+        },
+        {
+          "name": "10 Get deleted (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{grocery_url}}/api/groceries/2",
+              "host": [
+                "{{grocery_url}}"
+              ],
+              "path": [
+                "api",
+                "groceries",
+                "2"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "stock-service",
+      "item": [
+        {
+          "name": "1 Create stock A (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{stock_url}}/api/stocks",
+              "host": [
+                "{{stock_url}}"
+              ],
+              "path": [
+                "api",
+                "stocks"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groceryId\": 1,\n  \"location\": \"WAREHOUSE-A\",\n  \"quantity\": 50\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2 Create stock B (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{stock_url}}/api/stocks",
+              "host": [
+                "{{stock_url}}"
+              ],
+              "path": [
+                "api",
+                "stocks"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groceryId\": 1,\n  \"location\": \"WAREHOUSE-B\",\n  \"quantity\": 20\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3 List all (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{stock_url}}/api/stocks",
+              "host": [
+                "{{stock_url}}"
+              ],
+              "path": [
+                "api",
+                "stocks"
+              ]
+            }
+          }
+        },
+        {
+          "name": "4 Filter by grocery (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{stock_url}}/api/stocks?groceryId=1",
+              "host": [
+                "{{stock_url}}"
+              ],
+              "path": [
+                "api",
+                "stocks"
+              ],
+              "query": [
+                {
+                  "key": "groceryId",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "5 Get by id (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{stock_url}}/api/stocks/1",
+              "host": [
+                "{{stock_url}}"
+              ],
+              "path": [
+                "api",
+                "stocks",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "6 Update quantity (200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{stock_url}}/api/stocks/1",
+              "host": [
+                "{{stock_url}}"
+              ],
+              "path": [
+                "api",
+                "stocks",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groceryId\": 1,\n  \"location\": \"WAREHOUSE-A\",\n  \"quantity\": 40\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "7 Reduce 3 (200)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{stock_url}}/api/stocks/1/reduce?quantity=3",
+              "host": [
+                "{{stock_url}}"
+              ],
+              "path": [
+                "api",
+                "stocks",
+                "1",
+                "reduce"
+              ],
+              "query": [
+                {
+                  "key": "quantity",
+                  "value": "3"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "8 Reduce too much (409)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{stock_url}}/api/stocks/1/reduce?quantity=999",
+              "host": [
+                "{{stock_url}}"
+              ],
+              "path": [
+                "api",
+                "stocks",
+                "1",
+                "reduce"
+              ],
+              "query": [
+                {
+                  "key": "quantity",
+                  "value": "999"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "9 Duplicate pair (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{stock_url}}/api/stocks",
+              "host": [
+                "{{stock_url}}"
+              ],
+              "path": [
+                "api",
+                "stocks"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groceryId\": 1,\n  \"location\": \"WAREHOUSE-A\",\n  \"quantity\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "10 Grocery not found (404)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{stock_url}}/api/stocks",
+              "host": [
+                "{{stock_url}}"
+              ],
+              "path": [
+                "api",
+                "stocks"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groceryId\": 999,\n  \"location\": \"X\",\n  \"quantity\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "11 Invalid body (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{stock_url}}/api/stocks",
+              "host": [
+                "{{stock_url}}"
+              ],
+              "path": [
+                "api",
+                "stocks"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groceryId\": 1,\n  \"location\": \"\",\n  \"quantity\": -5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "12 Delete (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{stock_url}}/api/stocks/2",
+              "host": [
+                "{{stock_url}}"
+              ],
+              "path": [
+                "api",
+                "stocks",
+                "2"
+              ]
+            }
+          }
+        },
+        {
+          "name": "13 Get deleted (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{stock_url}}/api/stocks/2",
+              "host": [
+                "{{stock_url}}"
+              ],
+              "path": [
+                "api",
+                "stocks",
+                "2"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "cart-service",
+      "item": [
+        {
+          "name": "1 Add Milk x2 (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{cart_url}}/api/cart",
+              "host": [
+                "{{cart_url}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groceryId\": 1,\n  \"quantity\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2 Add Milk x3 again (200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{cart_url}}/api/cart",
+              "host": [
+                "{{cart_url}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groceryId\": 1,\n  \"quantity\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3 Get cart (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{cart_url}}/api/cart",
+              "host": [
+                "{{cart_url}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            }
+          }
+        },
+        {
+          "name": "4 Change quantity to 4 (200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{cart_url}}/api/cart/1",
+              "host": [
+                "{{cart_url}}"
+              ],
+              "path": [
+                "api",
+                "cart",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5 Grocery not found (404)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{cart_url}}/api/cart",
+              "host": [
+                "{{cart_url}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groceryId\": 999,\n  \"quantity\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "6 Invalid body (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{cart_url}}/api/cart",
+              "host": [
+                "{{cart_url}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groceryId\": 1,\n  \"quantity\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "7 Update missing item (404)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{cart_url}}/api/cart/999",
+              "host": [
+                "{{cart_url}}"
+              ],
+              "path": [
+                "api",
+                "cart",
+                "999"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "8 Remove one item (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{cart_url}}/api/cart/1",
+              "host": [
+                "{{cart_url}}"
+              ],
+              "path": [
+                "api",
+                "cart",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "9 Add Milk x1 (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{cart_url}}/api/cart",
+              "host": [
+                "{{cart_url}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groceryId\": 1,\n  \"quantity\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "10 Clear cart (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{cart_url}}/api/cart",
+              "host": [
+                "{{cart_url}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            }
+          }
+        },
+        {
+          "name": "11 Get empty cart (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{cart_url}}/api/cart",
+              "host": [
+                "{{cart_url}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "billing-service",
+      "item": [
+        {
+          "name": "1 Clear cart first (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{cart_url}}/api/cart",
+              "host": [
+                "{{cart_url}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2 Checkout empty cart (400)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{billing_url}}/api/billing/checkout",
+              "host": [
+                "{{billing_url}}"
+              ],
+              "path": [
+                "api",
+                "billing",
+                "checkout"
+              ]
+            }
+          }
+        },
+        {
+          "name": "3 Add Milk x2 to cart (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{cart_url}}/api/cart",
+              "host": [
+                "{{cart_url}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groceryId\": 1,\n  \"quantity\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4 Checkout (201)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{billing_url}}/api/billing/checkout",
+              "host": [
+                "{{billing_url}}"
+              ],
+              "path": [
+                "api",
+                "billing",
+                "checkout"
+              ]
+            }
+          }
+        },
+        {
+          "name": "5 Cart is empty now (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{cart_url}}/api/cart",
+              "host": [
+                "{{cart_url}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            }
+          }
+        },
+        {
+          "name": "6 Bill history (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{billing_url}}/api/billing",
+              "host": [
+                "{{billing_url}}"
+              ],
+              "path": [
+                "api",
+                "billing"
+              ]
+            }
+          }
+        },
+        {
+          "name": "7 Get bill 1 (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{billing_url}}/api/billing/1",
+              "host": [
+                "{{billing_url}}"
+              ],
+              "path": [
+                "api",
+                "billing",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "8 Get bill 999 (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{billing_url}}/api/billing/999",
+              "host": [
+                "{{billing_url}}"
+              ],
+              "path": [
+                "api",
+                "billing",
+                "999"
+              ]
+            }
+          }
+        },
+        {
+          "name": "9 Add Milk x9999 to cart (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{cart_url}}/api/cart",
+              "host": [
+                "{{cart_url}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groceryId\": 1,\n  \"quantity\": 9999\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "10 Checkout not enough stock (409)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{billing_url}}/api/billing/checkout",
+              "host": [
+                "{{billing_url}}"
+              ],
+              "path": [
+                "api",
+                "billing",
+                "checkout"
+              ]
+            }
+          }
+        },
+        {
+          "name": "11 Clear cart (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{cart_url}}/api/cart",
+              "host": [
+                "{{cart_url}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "grocery_url",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "stock_url",
+      "value": "http://localhost:8082"
+    },
+    {
+      "key": "cart_url",
+      "value": "http://localhost:8083"
+    },
+    {
+      "key": "billing_url",
+      "value": "http://localhost:8084"
+    }
+  ]
+}

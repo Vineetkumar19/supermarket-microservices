@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: billing-service
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:billing_db}
+    username: ${DB_USER:billing_user}
+    password: ${DB_PASSWORD:billing_pass}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+  jpa:
+    hibernate:
+      ddl-auto: validate          # Flyway owns schema; Hibernate only checks
+    open-in-view: false
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    locations: classpath:db/migration
+  cloud:
+    open feign:
+      client:
+        config:
+          default:
+            connect-timeout: 2000   # ms
+            read-timeout: 5000
+server:
+  port: ${SERVER_PORT:8084}
+services:
+  cart:
+    url: ${CART_SERVICE_URL:http://localhost:8083}     # used by CartClient
+  stock:
+    url: ${STOCK_SERVICE_URL:http://localhost:8082}    # used by StockClient

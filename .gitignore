@@ -1,0 +1,11 @@
+# Build output (generated, never commit)
+target/
+
+# IDE files (personal settings)
+.idea/
+*.iml
+.vscode/
+
+#Secrets and logs
+.env
+*.log

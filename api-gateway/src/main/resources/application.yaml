@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:    # CORS only here: browser allows Angular (4200) to call us
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowed-origins:
+                  - http://localhost:4200
+                allowed-methods:
+                  - GET
+                  - POST
+                  - PUT
+                  - PATCH
+                  - DELETE
+                  - OPTIONS
+                allowed-headers:
+                  - "*"
+
+          # URL path -> which service
+          routes:
+            - id: grocery-service
+              uri: ${GROCERY_SERVICE_URL:http://localhost:8081}
+              predicates:
+                - Path=/api/groceries/**
+
+            - id: stock-service
+              uri: ${STOCK_SERVICE_URL:http://localhost:8082}
+              predicates:
+                - Path=/api/stocks/**
+
+            - id: cart-service
+              uri: ${CART_SERVICE_URL:http://localhost:8083}
+              predicates:
+                - Path=/api/cart/**
+
+            - id: billing-service
+              uri: ${BILLING_SERVICE_URL:http://localhost:8084}
+              predicates:
+                - Path=/api/billing/**
+
+
+
+server:
+  port: ${SERVER_PORT:8080}
+
+
