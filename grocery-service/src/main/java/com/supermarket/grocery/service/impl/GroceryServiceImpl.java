@@ -27,6 +27,7 @@ public class GroceryServiceImpl implements GroceryService {
 
     @Override
     public List<GroceryResponse> getAll(String category) {
+        // category given -> only that category, else all active
         List<Grocery> groceries;
         if (StringUtils.hasText(category)) {
             groceries = groceryRepository.findByActiveTrueAndCategoryIgnoreCaseOrderByIdAsc(category.strip());
@@ -34,13 +35,8 @@ public class GroceryServiceImpl implements GroceryService {
             groceries = groceryRepository.findByActiveTrueOrderByIdAsc();
         }
 
-        List<GroceryResponse> responses = new ArrayList<>();
-        for (int i = 0; i < groceries.size(); i++) {
-            Grocery grocery = groceries.get(i);
-            GroceryResponse response = GroceryResponse.from(grocery);   // entity -> response
-            responses.add(response);
-        }
-        return responses;
+        // convert each entity to response DTO
+        return groceries.stream().map(GroceryResponse::from).toList();
     }
 
     @Override
@@ -55,13 +51,15 @@ public class GroceryServiceImpl implements GroceryService {
         if (groceryRepository.existsByNameIgnoreCase(name)) {
             throw new DuplicateResourceException("Grocery with name '" + name + "' already exists");
         }
+
+        // builds a Grocery ENTITY (a future DB row)
         Grocery grocery = Grocery.builder()
                 .name(name)
                 .category(request.category().strip())
                 .price(request.price())
                 .unit(request.unit())
-                .build();
-        Grocery saved = groceryRepository.saveAndFlush(grocery);   // flush now so DB errors surface here
+                .build();      // → a new object
+        Grocery saved = groceryRepository.saveAndFlush(grocery);   //save + send it to the database right now  // flush now so DB errors surface here
         log.info("Created grocery id={} name={}", saved.getId(), saved.getName());
         return GroceryResponse.from(saved);
     }

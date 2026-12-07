@@ -20,7 +20,8 @@ public record GroceryResponse(
         Instant updatedAt
 ) {
 
-    public static GroceryResponse from(Grocery g) {
+
+    public static GroceryResponse from(Grocery g) {  // input: one entity   → output: one DTO
         return GroceryResponse.builder()
                 .id(g.getId())
                 .name(g.getName())

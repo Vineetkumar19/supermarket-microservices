@@ -1,0 +1,41 @@
+<!-- top bar: logo, search, cart -->
+<header class="bg-slate-900 text-white">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center gap-4">
+    <a routerLink="/shop" class="text-2xl font-extrabold tracking-tight">
+      Super<span class="text-emerald-400">market</span>
+    </a>
+
+    <div class="flex flex-1 max-w-2xl">
+      <input class="flex-1 px-3 py-2 rounded-l-md text-slate-900 bg-white outline-none"
+        placeholder="Search groceries..." [(ngModel)]="searchText" (keyup.enter)="search()" />
+      <button class="bg-emerald-500 hover:bg-emerald-600 px-4 rounded-r-md font-semibold" (click)="search()">Search</button>
+    </div>
+
+    <a routerLink="/orders" class="hidden sm:block text-sm hover:text-emerald-300">
+      <span class="text-slate-300 text-xs block">Returns</span>& Orders
+    </a>
+
+    <a routerLink="/cart" class="relative flex items-center gap-1 font-semibold hover:text-emerald-300">
+      <span class="text-2xl">🛒</span> Cart
+      @if (cartService.count() > 0) {
+        <span class="absolute -top-2 left-4 bg-emerald-500 text-xs rounded-full px-1.5">{{ cartService.count() }}</span>
+      }
+    </a>
+  </div>
+
+  <!-- second row menu -->
+  <nav class="bg-slate-800 text-sm">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex gap-5">
+      <a routerLink="/shop" routerLinkActive="text-emerald-300">Shop</a>
+      <a routerLink="/orders" routerLinkActive="text-emerald-300">My Orders</a>
+      <span class="text-slate-500">|</span>
+      <a routerLink="/admin/products" routerLinkActive="text-emerald-300">Manage Products</a>
+      <a routerLink="/admin/stock" routerLinkActive="text-emerald-300">Manage Stock</a>
+    </div>
+  </nav>
+</header>
+
+<!-- current page shows here -->
+<main class="max-w-7xl mx-auto px-4 py-6">
+  <router-outlet />
+</main>

@@ -1,0 +1,59 @@
+<h1 class="text-2xl font-bold mb-4">Your Orders</h1>
+
+@if (error()) {
+  <div class="bg-red-50 border border-red-300 text-red-700 rounded-md px-4 py-2 mb-4">{{ error() }}</div>
+}
+
+@for (b of bills(); track b.id) {
+  <div class="bg-white border rounded-lg mb-4 overflow-hidden">
+    <!-- order header -->
+    <div class="bg-slate-100 px-4 py-3 flex flex-wrap gap-6 text-sm">
+      <div>
+        <p class="text-slate-500 text-xs uppercase">Order placed</p>
+        <p>{{ b.createdAt | date: 'dd MMM yyyy, HH:mm' }}</p>
+      </div>
+      <div>
+        <p class="text-slate-500 text-xs uppercase">Total</p>
+        <p class="font-semibold">{{ b.totalAmount | currency: 'INR' }}</p>
+      </div>
+      <div>
+        <p class="text-slate-500 text-xs uppercase">Items</p>
+        <p>{{ b.totalItems }}</p>
+      </div>
+      <div class="ml-auto text-right">
+        <p class="text-slate-500 text-xs uppercase">Bill no</p>
+        <p class="font-semibold">{{ b.billNo }}</p>
+      </div>
+    </div>
+
+    <div class="px-4 py-3">
+      <button class="text-emerald-700 hover:underline text-sm" (click)="view(b.id)">
+        @if (selected()?.id === b.id) { Hide details } @else { View details }
+      </button>
+
+      <!-- items of this order -->
+      @if (selected(); as s) {
+        @if (s.id === b.id) {
+          <table class="w-full mt-3 text-sm">
+            <tr class="text-left text-slate-500 border-b">
+              <th class="py-1">Item</th>
+              <th class="py-1">Qty</th>
+              <th class="py-1">Price</th>
+              <th class="py-1 text-right">Total</th>
+            </tr>
+            @for (item of s.items; track item.groceryId) {
+              <tr class="border-b last:border-b-0">
+                <td class="py-1">{{ item.groceryName }}</td>
+                <td class="py-1">{{ item.quantity }}</td>
+                <td class="py-1">{{ item.unitPrice | currency: 'INR' }}</td>
+                <td class="py-1 text-right">{{ item.totalPrice | currency: 'INR' }}</td>
+              </tr>
+            }
+          </table>
+        }
+      }
+    </div>
+  </div>
+} @empty {
+  <p class="text-slate-500">You have not placed any orders yet.</p>
+}

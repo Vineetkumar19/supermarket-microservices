@@ -1,0 +1,62 @@
+<h1 class="text-2xl font-bold mb-4">Shopping Cart</h1>
+
+@if (error()) {
+  <div class="bg-red-50 border border-red-300 text-red-700 rounded-md px-4 py-2 mb-4">{{ error() }}</div>
+}
+
+<!-- shown after checkout -->
+@if (placedBill(); as bill) {
+  <div class="bg-emerald-50 border border-emerald-300 rounded-lg p-4 mb-6">
+    <p class="text-lg font-semibold text-emerald-800">✔ Order placed! Bill {{ bill.billNo }}</p>
+    <p class="text-sm text-emerald-900">{{ bill.totalItems }} items, total {{ bill.totalAmount | currency: 'INR' }}</p>
+    <a routerLink="/orders" class="text-emerald-700 underline text-sm">View my orders</a>
+  </div>
+}
+
+<div class="flex flex-col lg:flex-row gap-6">
+  <!-- items list -->
+  <div class="flex-1 bg-white border rounded-lg">
+    @for (item of items(); track item.id) {
+      <div class="flex items-center gap-4 p-4 border-b last:border-b-0">
+        @if (image(item.groceryId)) {
+          <img class="w-20 h-20 object-cover rounded-md" [src]="image(item.groceryId)" [alt]="item.groceryName" />
+        } @else {
+          <div class="w-20 h-20 flex items-center justify-center text-3xl bg-slate-50 rounded-md">🛍️</div>
+        }
+        <div class="flex-1">
+          <h3 class="font-semibold">{{ item.groceryName }}</h3>
+          <p class="text-sm text-slate-500">{{ item.unitPrice | currency: 'INR' }} each</p>
+          <button class="text-sm text-red-600 hover:underline mt-1" (click)="removeItem(item)">Delete</button>
+        </div>
+
+        <!-- quantity - / + -->
+        <div class="flex items-center border rounded-full">
+          <button class="px-3 py-1 text-lg" (click)="decrease(item)">−</button>
+          <span class="px-3 font-semibold">{{ item.quantity }}</span>
+          <button class="px-3 py-1 text-lg" (click)="increase(item)">+</button>
+        </div>
+
+        <p class="w-28 text-right font-bold">{{ item.totalPrice | currency: 'INR' }}</p>
+      </div>
+    } @empty {
+      <div class="p-8 text-center">
+        <p class="text-slate-500 mb-3">Your cart is empty.</p>
+        <a routerLink="/shop" class="text-emerald-700 underline">Continue shopping</a>
+      </div>
+    }
+  </div>
+
+  <!-- order summary -->
+  <div class="lg:w-80">
+    <div class="bg-white border rounded-lg p-4">
+      <p class="text-lg">
+        Subtotal ({{ totalQuantity() }} items):
+        <span class="font-bold">{{ cartTotal() | currency: 'INR' }}</span>
+      </p>
+      <button class="w-full mt-4 bg-amber-400 hover:bg-amber-500 rounded-full py-2 font-semibold disabled:opacity-50"
+        [disabled]="items().length === 0" (click)="checkout()">Proceed to Checkout</button>
+      <button class="w-full mt-2 border rounded-full py-2 text-sm disabled:opacity-50"
+        [disabled]="items().length === 0" (click)="clearCart()">Clear cart</button>
+    </div>
+  </div>
+</div>

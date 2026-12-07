@@ -1,0 +1,100 @@
+<h1 class="text-2xl font-bold mb-4">Manage Stock</h1>
+
+@if (message()) {
+  <div class="bg-emerald-50 border border-emerald-300 text-emerald-800 rounded-md px-4 py-2 mb-4">✔ {{ message() }}</div>
+}
+@if (error()) {
+  <div class="bg-red-50 border border-red-300 text-red-700 rounded-md px-4 py-2 mb-4">{{ error() }}</div>
+}
+
+<div class="flex flex-col lg:flex-row gap-6">
+  <div class="lg:w-80">
+    <!-- add / edit form -->
+    <div class="bg-white border rounded-lg p-4">
+      <h2 class="font-semibold mb-3">
+        @if (editingId == null) { Add stock } @else { Edit stock #{{ editingId }} }
+      </h2>
+      <label class="text-sm text-slate-600">Product</label>
+      <!-- product cannot change while editing -->
+      <select class="w-full border rounded-md px-2 py-1.5 mb-2" [(ngModel)]="groceryId" [disabled]="editingId != null">
+        <option [ngValue]="null">Select product</option>
+        @for (g of groceries(); track g.id) {
+          <option [ngValue]="g.id">{{ g.name }}</option>
+        }
+      </select>
+      <label class="text-sm text-slate-600">Location</label>
+      <input class="w-full border rounded-md px-3 py-1.5 mb-2" [(ngModel)]="location" />
+      <label class="text-sm text-slate-600">Quantity</label>
+      <input class="w-full border rounded-md px-3 py-1.5" type="number" [(ngModel)]="quantity" />
+      <div class="mt-4 flex gap-2">
+        <button class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md py-1.5" (click)="save()">Save</button>
+        <button class="flex-1 border rounded-md py-1.5" (click)="clearForm()">Cancel</button>
+      </div>
+    </div>
+
+    <!-- reduce one stock row -->
+    <div class="bg-white border rounded-lg p-4 mt-4">
+      <h2 class="font-semibold mb-2">Reduce stock</h2>
+      <div class="flex gap-2">
+        <input class="w-24 border rounded-md px-3 py-1.5" type="number" placeholder="Stock id" [(ngModel)]="reduceId" />
+        <input class="w-24 border rounded-md px-3 py-1.5" type="number" placeholder="Qty" [(ngModel)]="reduceQuantity" />
+        <button class="bg-orange-500 hover:bg-orange-600 text-white rounded-md px-3" (click)="reduce()">Reduce</button>
+      </div>
+    </div>
+
+    <!-- find one by id -->
+    <div class="bg-white border rounded-lg p-4 mt-4">
+      <h2 class="font-semibold mb-2">Find by id</h2>
+      <div class="flex gap-2">
+        <input class="w-24 border rounded-md px-3 py-1.5" type="number" [(ngModel)]="searchId" />
+        <button class="border rounded-md px-3" (click)="findById()">Find</button>
+      </div>
+      @if (found(); as f) {
+        <p class="text-sm mt-2">#{{ f.id }} {{ groceryName(f.groceryId) }} - {{ f.location }} - qty {{ f.quantity }}</p>
+      }
+    </div>
+  </div>
+
+  <!-- stock list -->
+  <div class="flex-1 bg-white border rounded-lg p-4">
+    <!-- pick a product -> list reloads -->
+    <div class="flex gap-2 mb-3">
+      <select class="border rounded-md px-2 py-1.5" [(ngModel)]="filterGroceryId" (ngModelChange)="loadStocks()">
+        <option [ngValue]="null">All products</option>
+        @for (g of groceries(); track g.id) {
+          <option [ngValue]="g.id">{{ g.name }}</option>
+        }
+      </select>
+    </div>
+
+    <table class="w-full text-sm">
+      <tr class="text-left text-slate-500 border-b">
+        <th class="py-2">Id</th>
+        <th class="py-2">Product</th>
+        <th class="py-2">Location</th>
+        <th class="py-2">Quantity</th>
+        <th class="py-2"></th>
+      </tr>
+      @for (s of stocks(); track s.id) {
+        <tr class="border-b last:border-b-0 hover:bg-slate-50">
+          <td class="py-2">{{ s.id }}</td>
+          <td class="py-2 font-medium">{{ groceryName(s.groceryId) }}</td>
+          <td class="py-2">{{ s.location }}</td>
+          <td class="py-2">
+            @if (s.quantity > 0) {
+              {{ s.quantity }}
+            } @else {
+              <span class="text-red-600">0 (empty)</span>
+            }
+          </td>
+          <td class="py-2 text-right">
+            <button class="text-blue-700 hover:underline mr-3" (click)="edit(s)">Edit</button>
+            <button class="text-red-600 hover:underline" (click)="delete(s)">Delete</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td class="py-4 text-slate-500" colspan="5">No stock</td></tr>
+      }
+    </table>
+  </div>
+</div>

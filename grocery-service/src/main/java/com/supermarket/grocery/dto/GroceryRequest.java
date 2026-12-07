@@ -10,7 +10,8 @@ import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 
 // Input from client: no id, no dates, no active flag
-public record GroceryRequest(
+public record
+GroceryRequest(
         @NotBlank @Size(max = 255) String name,
         @NotBlank @Size(max = 100) String category,
         @NotNull @DecimalMin("0.01") @Digits(integer = 8, fraction = 2) BigDecimal price,   // matches DECIMAL(10,2)

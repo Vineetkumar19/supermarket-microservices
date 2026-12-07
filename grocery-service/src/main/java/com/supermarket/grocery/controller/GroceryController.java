@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-@RestController   // HTTP only, no business logic
+@RestController   // HTTP only
 @RequestMapping("/api/groceries")
 @RequiredArgsConstructor
 public class GroceryController {
@@ -29,17 +29,18 @@ public class GroceryController {
     @PostMapping
     public ResponseEntity<GroceryResponse> create(@Valid @RequestBody GroceryRequest request) {
         GroceryResponse created = groceryService.create(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(created);   // 201
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);   // 201 Created
     }
 
     @GetMapping
     public ResponseEntity<List<GroceryResponse>> getAll(@RequestParam(required = false) String category) {   // ?category=dairy
-        return ResponseEntity.ok(groceryService.getAll(category));
+        return ResponseEntity.ok(groceryService.getAll(category));  //200 OK
+
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<GroceryResponse> getById(@PathVariable Long id) {
-        return ResponseEntity.ok(groceryService.getById(id));
+        return ResponseEntity.ok(groceryService.getById(id));  //200 OK, 404 NOT FOUND, 409
     }
 
     @PutMapping("/{id}")
@@ -50,6 +51,7 @@ public class GroceryController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         groceryService.delete(id);
-        return ResponseEntity.noContent().build();          // 204
+        return ResponseEntity.noContent().build();          // 204 No Content
+
     }
 }
