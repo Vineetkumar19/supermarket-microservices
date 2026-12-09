@@ -1,6 +1,5 @@
 package com.supermarket.cart.exception;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Builder;
 
 import java.time.Instant;
@@ -8,7 +7,6 @@ import java.util.Map;
 
 // Same error JSON in every service
 @Builder
-@JsonInclude(JsonInclude.Include.NON_NULL)    // hide "errors" when empty
 public record ErrorResponse(
         Instant timestamp,
         int status,
