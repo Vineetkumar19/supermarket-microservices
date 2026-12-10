@@ -26,6 +26,7 @@ export class Stock implements OnInit {
 
   // form fields (editingId null = add mode)
   editingId: number | null = null;
+  formOpen = false;   // side panel open or closed
   groceryId: number | null = null;
   location = '';
   quantity: number | null = null;
@@ -33,6 +34,7 @@ export class Stock implements OnInit {
   // reduce box
   reduceId: number | null = null;
   reduceQuantity: number | null = null;
+  reduceRow: StockItem | null = null;   // row shown in the reduce popup
 
   ngOnInit() {
     this.groceryService.getAll('').subscribe({
@@ -92,7 +94,27 @@ export class Stock implements OnInit {
     }
   }
 
+  // + Add stock button
+  openAdd() {
+    this.clearForm();
+    this.formOpen = true;
+  }
+
+  // Reduce link in the table
+  openReduce(stock: StockItem) {
+    this.error.set('');
+    this.reduceRow = stock;
+    this.reduceId = stock.id;
+    this.reduceQuantity = null;
+  }
+
+  closeReduce() {
+    this.reduceRow = null;
+    this.reduceId = null;
+  }
+
   edit(stock: StockItem) {
+    this.formOpen = true;
     this.editingId = stock.id;
     this.groceryId = stock.groceryId;
     this.location = stock.location;
@@ -106,6 +128,7 @@ export class Stock implements OnInit {
     this.stockService.reduce(this.reduceId, this.reduceQuantity).subscribe({
       next: (data) => {
         this.reduceId = null;
+        this.reduceRow = null;
         this.reduceQuantity = null;
         this.afterChange('Reduced, now ' + data.quantity + ' left');
       },
@@ -121,6 +144,7 @@ export class Stock implements OnInit {
   }
 
   clearForm() {
+    this.formOpen = false;
     this.editingId = null;
     this.groceryId = null;
     this.location = '';
@@ -130,6 +154,7 @@ export class Stock implements OnInit {
   private afterChange(text: string) {
     this.error.set('');
     this.message.set(text);
+    setTimeout(() => this.message.set(''), 3000);   // hide the message after 3 seconds
     this.clearForm();
     this.loadStocks();
   }

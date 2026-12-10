@@ -1,59 +1,43 @@
-<h1 class="text-2xl font-bold mb-4">Your Orders</h1>
+<div class="max-w-4xl">
+  <h1 class="page-title rise">My <span class="accent">orders</span></h1>
+  <p class="text-stone-500 mb-6">Every checkout creates a bill</p>
 
-@if (error()) {
-  <div class="bg-red-50 border border-red-300 text-red-700 rounded-md px-4 py-2 mb-4">{{ error() }}</div>
-}
+  @if (error()) {
+    <div class="toast toast-error">{{ error() }}</div>
+  }
 
-@for (b of bills(); track b.id) {
-  <div class="bg-white border rounded-lg mb-4 overflow-hidden">
-    <!-- order header -->
-    <div class="bg-slate-100 px-4 py-3 flex flex-wrap gap-6 text-sm">
-      <div>
-        <p class="text-slate-500 text-xs uppercase">Order placed</p>
-        <p>{{ b.createdAt | date: 'dd MMM yyyy, HH:mm' }}</p>
+  @for (b of bills(); track b.id; let i = $index) {
+    <div class="card rise px-6 py-5 mb-4" [style.animation-delay.ms]="i * 60">
+      <!-- bill header -->
+      <div class="flex justify-between items-center">
+        <div>
+          <p class="num text-lg">{{ b.billNo }}</p>
+          <p class="text-sm text-stone-500">{{ b.createdAt | date: 'dd MMM yyyy, hh:mm a' }} · <span class="num font-medium">{{ b.totalItems }}</span> items</p>
+        </div>
+        <div class="flex items-center gap-5">
+          <span class="num text-xl">{{ b.totalAmount | currency: 'INR' }}</span>
+          <button class="text-sm text-stone-500 hover:text-ink" (click)="view(b.id)">
+            @if (selected()?.id === b.id) { Hide ▴ } @else { View ▾ }
+          </button>
+        </div>
       </div>
-      <div>
-        <p class="text-slate-500 text-xs uppercase">Total</p>
-        <p class="font-semibold">{{ b.totalAmount | currency: 'INR' }}</p>
-      </div>
-      <div>
-        <p class="text-slate-500 text-xs uppercase">Items</p>
-        <p>{{ b.totalItems }}</p>
-      </div>
-      <div class="ml-auto text-right">
-        <p class="text-slate-500 text-xs uppercase">Bill no</p>
-        <p class="font-semibold">{{ b.billNo }}</p>
-      </div>
-    </div>
 
-    <div class="px-4 py-3">
-      <button class="text-emerald-700 hover:underline text-sm" (click)="view(b.id)">
-        @if (selected()?.id === b.id) { Hide details } @else { View details }
-      </button>
-
-      <!-- items of this order -->
+      <!-- items of this bill -->
       @if (selected(); as s) {
         @if (s.id === b.id) {
-          <table class="w-full mt-3 text-sm">
-            <tr class="text-left text-slate-500 border-b">
-              <th class="py-1">Item</th>
-              <th class="py-1">Qty</th>
-              <th class="py-1">Price</th>
-              <th class="py-1 text-right">Total</th>
-            </tr>
+          <div class="border-t-2 border-dashed border-[#e7e1d4] mt-4 pt-3 rise">
             @for (item of s.items; track item.groceryId) {
-              <tr class="border-b last:border-b-0">
-                <td class="py-1">{{ item.groceryName }}</td>
-                <td class="py-1">{{ item.quantity }}</td>
-                <td class="py-1">{{ item.unitPrice | currency: 'INR' }}</td>
-                <td class="py-1 text-right">{{ item.totalPrice | currency: 'INR' }}</td>
-              </tr>
+              <div class="flex justify-between py-1.5">
+                <span>{{ item.groceryName }} × <span class="num font-medium">{{ item.quantity }}</span>
+                  <span class="text-stone-400 text-sm ml-2">@ <span class="num font-medium">{{ item.unitPrice | currency: 'INR' }}</span></span></span>
+                <span class="num font-semibold">{{ item.totalPrice | currency: 'INR' }}</span>
+              </div>
             }
-          </table>
+          </div>
         }
       }
     </div>
-  </div>
-} @empty {
-  <p class="text-slate-500">You have not placed any orders yet.</p>
-}
+  } @empty {
+    <div class="card p-10 text-center text-stone-500">You have not placed any orders yet.</div>
+  }
+</div>

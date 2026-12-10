@@ -1,92 +1,91 @@
-<h1 class="text-2xl font-bold mb-4">Manage Products</h1>
-
-@if (message()) {
-  <div class="bg-emerald-50 border border-emerald-300 text-emerald-800 rounded-md px-4 py-2 mb-4">✔ {{ message() }}</div>
-}
-@if (error()) {
-  <div class="bg-red-50 border border-red-300 text-red-700 rounded-md px-4 py-2 mb-4">{{ error() }}</div>
-}
-
-<div class="flex flex-col lg:flex-row gap-6">
-  <!-- add / edit form -->
-  <div class="lg:w-80">
-    <div class="bg-white border rounded-lg p-4">
-      <h2 class="font-semibold mb-3">
-        @if (editingId == null) { Add new product } @else { Edit product #{{ editingId }} }
-      </h2>
-      <label class="text-sm text-slate-600">Name</label>
-      <input class="w-full border rounded-md px-3 py-1.5 mb-2" [(ngModel)]="name" />
-      <label class="text-sm text-slate-600">Category</label>
-      <input class="w-full border rounded-md px-3 py-1.5 mb-2" [(ngModel)]="category" />
-      <div class="flex gap-2">
-        <div class="flex-1">
-          <label class="text-sm text-slate-600">Price (₹)</label>
-          <input class="w-full border rounded-md px-3 py-1.5" type="number" [(ngModel)]="price" />
-        </div>
-        <div>
-          <label class="text-sm text-slate-600">Unit</label>
-          <select class="w-full border rounded-md px-2 py-1.5" [(ngModel)]="unit">
-            @for (u of units; track u) {
-              <option [value]="u">{{ u }}</option>
-            }
-          </select>
-        </div>
-      </div>
-      <div class="mt-4 flex gap-2">
-        <button class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md py-1.5" (click)="save()">Save</button>
-        <button class="flex-1 border rounded-md py-1.5" (click)="clearForm()">Cancel</button>
-      </div>
-    </div>
-
-    <!-- find one by id -->
-    <div class="bg-white border rounded-lg p-4 mt-4">
-      <h2 class="font-semibold mb-2">Find by id</h2>
-      <div class="flex gap-2">
-        <input class="w-24 border rounded-md px-3 py-1.5" type="number" [(ngModel)]="searchId" />
-        <button class="border rounded-md px-3" (click)="findById()">Find</button>
-      </div>
-      @if (found(); as f) {
-        <p class="text-sm mt-2">#{{ f.id }} {{ f.name }} - {{ f.category }} - ₹{{ f.price }} / {{ f.unit }}</p>
-      }
-    </div>
+<div class="flex justify-between items-end mb-6">
+  <div>
+    <h1 class="page-title rise">Manage <span class="accent">products</span></h1>
   </div>
-
-  <!-- product list -->
-  <div class="flex-1 bg-white border rounded-lg p-4">
+  <div class="flex gap-3 items-center">
     <!-- pick a category -> list reloads -->
-    <div class="flex gap-2 mb-3">
-      <select class="border rounded-md px-2 py-1.5" [(ngModel)]="filterCategory" (ngModelChange)="loadGroceries()">
-        <option value="">All categories</option>
-        @for (c of categories(); track c) {
-          <option [value]="c">{{ c }}</option>
-        }
-      </select>
-    </div>
-
-    <table class="w-full text-sm">
-      <tr class="text-left text-slate-500 border-b">
-        <th class="py-2">Id</th>
-        <th class="py-2">Name</th>
-        <th class="py-2">Category</th>
-        <th class="py-2">Price</th>
-        <th class="py-2">Unit</th>
-        <th class="py-2"></th>
-      </tr>
-      @for (g of groceries(); track g.id) {
-        <tr class="border-b last:border-b-0 hover:bg-slate-50">
-          <td class="py-2">{{ g.id }}</td>
-          <td class="py-2 font-medium">{{ g.name }}</td>
-          <td class="py-2">{{ g.category }}</td>
-          <td class="py-2">₹{{ g.price }}</td>
-          <td class="py-2">{{ g.unit }}</td>
-          <td class="py-2 text-right">
-            <button class="text-blue-700 hover:underline mr-3" (click)="edit(g)">Edit</button>
-            <button class="text-red-600 hover:underline" (click)="delete(g)">Delete</button>
-          </td>
-        </tr>
-      } @empty {
-        <tr><td class="py-4 text-slate-500" colspan="6">No products</td></tr>
+    <select class="input !w-48" [(ngModel)]="filterCategory" (ngModelChange)="loadGroceries()">
+      <option value="">All categories</option>
+      @for (c of categories(); track c) {
+        <option [value]="c">{{ c }}</option>
       }
-    </table>
+    </select>
+    <!-- find one by id -->
+    <input class="input !w-28" type="number" placeholder="Find id" [(ngModel)]="searchId" (keyup.enter)="findById()" />
+    <button class="btn-line px-4 py-2.5" (click)="findById()">Find</button>
+    <button class="btn-saffron px-5 py-2.5" (click)="openAdd()">+ Add product</button>
   </div>
 </div>
+
+@if (message()) {
+  <div class="toast"><b>{{ message() }}</b></div>
+}
+@if (error() && !formOpen) {
+  <div class="toast toast-error">{{ error() }}</div>
+}
+
+@if (found(); as f) {
+  <div class="card rise px-5 py-3 mb-4 text-sm" style="border-left: 5px solid #f2a93b">
+    Found <span class="num">#{{ f.id }}</span> · <b>{{ f.name }}</b> · {{ f.category }} · <span class="num">₹{{ f.price }}</span> / {{ f.unit }}
+  </div>
+}
+
+<!-- product list -->
+<div class="card overflow-hidden rise">
+  <table class="table">
+    <tr>
+      <th>Id</th>
+      <th>Name</th>
+      <th>Category</th>
+      <th>Price</th>
+      <th>Unit</th>
+      <th class="text-right">Actions</th>
+    </tr>
+    @for (g of groceries(); track g.id) {
+      <tr>
+        <td class="num font-medium">{{ g.id }}</td>
+        <td class="font-semibold">{{ g.name }}</td>
+        <td>{{ g.category }}</td>
+        <td class="num">₹{{ g.price }}</td>
+        <td><span class="pill pill-grey">{{ g.unit }}</span></td>
+        <td class="text-right">
+          <button class="link-edit mr-4" (click)="edit(g)">Edit</button>
+          <button class="link-del" (click)="delete(g)">Delete</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr><td class="text-stone-500" colspan="6">No products</td></tr>
+    }
+  </table>
+</div>
+
+<!-- add / edit side panel -->
+@if (formOpen) {
+  <div class="shade" (click)="clearForm()"></div>
+  <div class="panel">
+    <h2 class="page-title !text-2xl">
+      @if (editingId == null) { Add <span class="accent">product</span> } @else { Edit <span class="accent">product</span> <span class="num text-lg">#{{ editingId }}</span> }
+    </h2>
+    <p class="text-stone-500 mb-6">All fields are required</p>
+
+    <div class="mb-4"><label class="label">Name</label><input class="input" [(ngModel)]="name" /></div>
+    <div class="mb-4"><label class="label">Category</label><input class="input" [(ngModel)]="category" /></div>
+    <div class="grid grid-cols-2 gap-3 mb-4">
+      <div><label class="label">Price (₹)</label><input class="input" type="number" [(ngModel)]="price" /></div>
+      <div>
+        <label class="label">Unit</label>
+        <select class="input" [(ngModel)]="unit">
+          @for (u of units; track u) {
+            <option [value]="u">{{ u }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    @if (error()) {
+      <p class="text-sm text-red-700 bg-red-50 rounded-xl px-4 py-3 mb-2">{{ error() }}</p>
+    }
+    <button class="btn-saffron w-full py-3 mt-4" (click)="save()">Save product</button>
+    <button class="btn-line w-full py-3 mt-3" (click)="clearForm()">Cancel</button>
+  </div>
+}

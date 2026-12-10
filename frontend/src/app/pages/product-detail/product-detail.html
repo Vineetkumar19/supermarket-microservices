@@ -1,41 +1,37 @@
-<a routerLink="/shop" class="text-sm text-emerald-700 hover:underline">← Back to shop</a>
+<a routerLink="/shop" class="text-sm link-edit">← Back to shop</a>
 
 @if (error()) {
-  <div class="bg-red-50 border border-red-300 text-red-700 rounded-md px-4 py-2 my-4">{{ error() }}</div>
+  <div class="toast toast-error">{{ error() }}</div>
 }
 
 @if (product(); as p) {
-  <div class="flex flex-col lg:flex-row gap-8 mt-4">
+  <div class="flex flex-col lg:flex-row gap-8 mt-5 rise">
     <!-- left: big photo -->
     <div class="lg:w-2/5">
-      @if (image(p.id)) {
-        <img class="w-full h-96 object-cover rounded-lg border bg-white" [src]="image(p.id)" [alt]="p.name" />
-      } @else {
-        <div class="w-full h-96 flex items-center justify-center text-8xl bg-white border rounded-lg">🛍️</div>
-      }
+      <div class="w-full h-96 rounded-3xl" style="background: linear-gradient(135deg, #f3eee2, #e9e2d0)"></div>
     </div>
 
     <!-- middle: name, price, details -->
     <div class="flex-1">
-      <p class="text-sm text-slate-500 uppercase">{{ p.category }}</p>
-      <h1 class="text-3xl font-semibold text-slate-900">{{ p.name }}</h1>
-      <hr class="my-3" />
+      <p class="text-sm text-stone-500">{{ p.category }}</p>
+      <h1 class="page-title">{{ p.name }}</h1>
+      <hr class="my-4 border-[#ece7dc]" />
 
-      <p class="text-3xl font-bold">{{ p.price | currency: 'INR' }}
-        <span class="text-base font-normal text-slate-500">per {{ p.unit }}</span>
+      <p class="num text-3xl">{{ p.price | currency: 'INR' }}
+        <span class="text-base font-normal text-stone-500">per {{ p.unit }}</span>
       </p>
-      <p class="text-sm text-slate-500">Inclusive of all taxes</p>
+      <p class="text-sm text-stone-500">Inclusive of all taxes</p>
 
       <h2 class="font-semibold mt-6 mb-2">Product details</h2>
       <table class="text-sm">
-        <tr><td class="pr-8 py-1 text-slate-500">Category</td><td>{{ p.category }}</td></tr>
-        <tr><td class="pr-8 py-1 text-slate-500">Sold by</td><td>{{ p.unit }}</td></tr>
-        <tr><td class="pr-8 py-1 text-slate-500">Price per unit</td><td>{{ p.price | currency: 'INR' }}</td></tr>
-        <tr><td class="pr-8 py-1 text-slate-500">Product code</td><td>#{{ p.id }}</td></tr>
+        <tr><td class="pr-8 py-1 text-stone-500">Category</td><td>{{ p.category }}</td></tr>
+        <tr><td class="pr-8 py-1 text-stone-500">Sold by</td><td>{{ p.unit }}</td></tr>
+        <tr><td class="pr-8 py-1 text-stone-500">Price per unit</td><td class="num font-medium">{{ p.price | currency: 'INR' }}</td></tr>
+        <tr><td class="pr-8 py-1 text-stone-500">Product code</td><td>#{{ p.id }}</td></tr>
       </table>
 
       <h2 class="font-semibold mt-6 mb-2">About this item</h2>
-      <ul class="list-disc ml-5 text-sm text-slate-700 space-y-1">
+      <ul class="list-disc ml-5 text-sm text-stone-700 space-y-1">
         <li>Fresh, quality checked {{ p.category.toLowerCase() }} product</li>
         <li>Stored in clean, hygienic warehouses</li>
         <li>Price shown is per {{ p.unit }}</li>
@@ -44,32 +40,32 @@
 
     <!-- right: buy box -->
     <div class="lg:w-72">
-      <div class="bg-white border rounded-lg p-4">
-        <p class="text-2xl font-bold">{{ p.price | currency: 'INR' }}</p>
+      <div class="card p-5 lg:sticky lg:top-32">
+        <p class="num text-3xl">{{ p.price | currency: 'INR' }}</p>
 
         @if (available() > 0) {
-          <p class="text-emerald-700 font-semibold my-2">In stock</p>
-          <p class="text-xs text-slate-500 mb-3">{{ available() }} {{ p.unit }} available</p>
+          <p class="my-3"><span class="pill pill-ok">In stock</span></p>
+          <p class="text-xs text-stone-500 mb-4"><span class="num font-medium">{{ available() }}</span> {{ p.unit }} available</p>
 
           <!-- quantity - / + -->
           <div class="flex items-center gap-3 mb-4">
             <span class="text-sm">Quantity:</span>
-            <div class="flex items-center border rounded-full">
+            <div class="flex items-center border border-stone-300 rounded-full bg-white">
               <button class="px-3 py-1 text-lg" (click)="decrease()">−</button>
-              <span class="px-3 font-semibold">{{ quantity() }}</span>
+              <span class="px-2 num">{{ quantity() }}</span>
               <button class="px-3 py-1 text-lg" (click)="increase()">+</button>
             </div>
           </div>
 
-          <button class="w-full bg-amber-400 hover:bg-amber-500 rounded-full py-2 font-semibold mb-2" (click)="addToCart()">Add to Cart</button>
-          <button class="w-full bg-orange-500 hover:bg-orange-600 text-white rounded-full py-2 font-semibold" (click)="buyNow()">Buy Now</button>
+          <button class="btn-ink w-full py-3 mb-2" (click)="addToCart()">Add to Cart</button>
+          <button class="btn-saffron w-full py-3" (click)="buyNow()">Buy Now</button>
         } @else {
-          <p class="text-red-600 font-semibold my-2">Currently unavailable</p>
+          <p class="my-3"><span class="pill pill-out">Currently unavailable</span></p>
         }
 
         @if (message()) {
-          <p class="text-sm text-emerald-700 mt-3">✔ {{ message() }}</p>
-          <a routerLink="/cart" class="text-sm text-emerald-700 underline">Go to cart</a>
+          <p class="text-sm font-semibold mt-4">{{ message() }}</p>
+          <a routerLink="/cart" class="text-sm link-edit">Go to cart</a>
         }
       </div>
     </div>

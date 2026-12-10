@@ -129,6 +129,7 @@ export class Shop implements OnInit {
       next: (item) => {
         this.error.set('');
         this.message.set(grocery.name + ' added to cart (qty ' + item.quantity + ')');
+        setTimeout(() => this.message.set(''), 3000);   // hide the message after 3 seconds
         this.cartService.refreshCount();
       },
       error: (err) => this.showError(err),

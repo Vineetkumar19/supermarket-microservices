@@ -1,7 +1,248 @@
-/* You can add global styles to this file, and also import other style files */
 @import "tailwindcss";
 
-/* light grey page background */
+/* brand colours: ink + cream + saffron */
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --color-ink: #0e1a16;
+  --color-ink-2: #15241f;
+  --color-cream: #faf7f0;
+  --color-saffron: #f2a93b;
+  --color-line: #ece7dc;
+}
+
 body {
-  background-color: #f1f5f9;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* numbers: plain Inter, same width digits */
+.num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+/* serif italic accent word in titles */
+.accent {
+  font-family: "Instrument Serif", serif;
+  font-style: italic;
+  font-weight: 400;
+  color: #b7791f;
+}
+
+.page-title {
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.page-title .accent {
+  font-size: 2.3rem;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: 1.1rem;
+}
+
+.btn-ink {
+  background: var(--color-ink);
+  color: #fff;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+.btn-ink:hover {
+  background: var(--color-saffron);
+  color: var(--color-ink);
+}
+.btn-saffron {
+  background: var(--color-saffron);
+  color: var(--color-ink);
+  border-radius: 0.75rem;
+  font-weight: 700;
+  transition: filter 0.2s, transform 0.15s;
+}
+.btn-saffron:hover {
+  filter: brightness(0.95);
+}
+.btn-line {
+  background: #fff;
+  border: 1px solid #d6d3d1;
+  border-radius: 0.75rem;
+  font-weight: 600;
+}
+.btn-ink:active,
+.btn-saffron:active,
+.btn-line:active {
+  transform: scale(0.97);
+}
+.btn-ink:disabled,
+.btn-saffron:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid #d6d3d1;
+  border-radius: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  background: #fff;
+  outline: none;
+}
+.input:focus {
+  border-color: var(--color-saffron);
+  box-shadow: 0 0 0 3px rgba(242, 169, 59, 0.25);
+}
+.label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.pill {
+  font-size: 0.7rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+  white-space: nowrap;
+}
+.pill-ok { background: #e7f5ee; color: #166534; }
+.pill-low { background: #fff4e0; color: #b45309; }
+.pill-out { background: #fde8e8; color: #b91c1c; }
+.pill-grey { background: #f1efe9; color: #57534e; }
+
+/* admin tables */
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+}
+.table th {
+  background: var(--color-ink);
+  color: #d6d3d1;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.75rem 1rem;
+}
+.table td {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid #f1ede3;
+}
+.table tr:nth-child(even) td {
+  background: #fcfaf5;
+}
+.link-edit { color: #b7791f; font-weight: 600; }
+.link-del { color: #b91c1c; font-weight: 600; }
+.link-edit:hover, .link-del:hover { text-decoration: underline; }
+
+/* toast messages, top right */
+.toast {
+  position: fixed;
+  right: 2rem;
+  top: 7.5rem;
+  z-index: 60;
+  background: #fff;
+  border-left: 5px solid var(--color-saffron);
+  border-radius: 0.75rem;
+  padding: 0.8rem 1.1rem;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.3);
+  font-size: 0.9rem;
+  max-width: 24rem;
+  animation: toast-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.toast-error {
+  border-left-color: #b91c1c;
+}
+
+/* side panel + popup */
+.shade {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 26, 22, 0.45);
+  z-index: 40;
+  animation: fade-in 0.2s ease-out;
+}
+.panel {
+  position: fixed;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 26rem;
+  max-width: 100%;
+  background: #fff;
+  z-index: 50;
+  padding: 2rem;
+  overflow-y: auto;
+  box-shadow: -20px 0 40px -10px rgba(0, 0, 0, 0.3);
+  animation: panel-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.modal {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 28rem;
+  max-width: 92%;
+  background: #fff;
+  z-index: 50;
+  border-radius: 1.4rem;
+  padding: 1.8rem;
+  box-shadow: 0 30px 60px -10px rgba(0, 0, 0, 0.4);
+  animation: fade-in 0.25s ease-out;
+}
+
+/* page content rises in, cards one after another */
+.rise {
+  animation: rise 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.lift {
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04), 0 18px 36px -12px rgba(242, 169, 59, 0.45);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes panel-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(-10px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* menu tabs with saffron underline */
+.tab {
+  padding: 0.65rem 0;
+  border-bottom: 3px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.tab:hover {
+  color: #fff;
+}
+.tab-on {
+  color: #fff;
+  border-bottom-color: var(--color-saffron);
+}
+
+.chip-on {
+  background: var(--color-ink);
+  color: #fff;
+  border-color: var(--color-ink);
 }

@@ -25,6 +25,7 @@ export class Groceries implements OnInit {
 
   // form fields (editingId null = add mode)
   editingId: number | null = null;
+  formOpen = false;   // side panel open or closed
   name = '';
   category = '';
   price: number | null = null;
@@ -91,7 +92,14 @@ export class Groceries implements OnInit {
   }
 
   // fill the form with this row
+  // + Add product button
+  openAdd() {
+    this.clearForm();
+    this.formOpen = true;
+  }
+
   edit(grocery: Grocery) {
+    this.formOpen = true;
     this.editingId = grocery.id;
     this.name = grocery.name;
     this.category = grocery.category;
@@ -110,6 +118,7 @@ export class Groceries implements OnInit {
   }
 
   clearForm() {
+    this.formOpen = false;
     this.editingId = null;
     this.name = '';
     this.category = '';
@@ -126,6 +135,7 @@ export class Groceries implements OnInit {
   private showMessage(text: string) {
     this.error.set('');
     this.message.set(text);
+    setTimeout(() => this.message.set(''), 3000);   // hide the message after 3 seconds
   }
 
   private showError(err: HttpErrorResponse) {

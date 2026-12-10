@@ -1,59 +1,64 @@
 <!-- banner -->
-<div class="rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 text-white p-6 mb-6">
-  <h1 class="text-2xl sm:text-3xl font-bold">Your daily supermarket, online</h1>
-  <p class="text-emerald-50 mt-1">Daily essentials at the best prices</p>
+<div class="rise relative overflow-hidden rounded-3xl bg-ink text-white px-11 py-10 mb-7">
+  <div class="absolute -right-20 -top-20 w-80 h-80 rounded-full" style="background: radial-gradient(#f2a93b88, transparent 70%)"></div>
+  <p class="text-stone-400 text-sm tracking-[0.2em] uppercase">Everyday essentials</p>
+  <h1 class="text-5xl font-extrabold tracking-tight my-1">Fresh <span class="accent text-6xl" style="color:#f2a93b">groceries</span></h1>
+  <p class="text-stone-300">Handpicked products, live stock, one-click checkout.</p>
 </div>
 
+<!-- messages -->
 @if (message()) {
-  <div class="bg-emerald-50 border border-emerald-300 text-emerald-800 rounded-md px-4 py-2 mb-4">✔ {{ message() }}</div>
+  <div class="toast"><b>{{ message() }}</b></div>
 }
 @if (error()) {
-  <div class="bg-red-50 border border-red-300 text-red-700 rounded-md px-4 py-2 mb-4">{{ error() }}</div>
+  <div class="toast toast-error">{{ error() }}</div>
 }
 
 <!-- category chips -->
-<div class="flex flex-wrap gap-2 mb-4">
-  <button class="px-3 py-1 rounded-full border text-sm"
-    [class.bg-slate-900]="selectedCategory() === ''" [class.text-white]="selectedCategory() === ''"
-    (click)="pickCategory('')">All</button>
+<div class="flex flex-wrap gap-2.5 mb-5">
+  <button class="px-4 py-1.5 rounded-full border border-stone-300 bg-white text-sm transition"
+    [class.chip-on]="selectedCategory() === ''" (click)="pickCategory('')">All</button>
   @for (c of categories(); track c) {
-    <button class="px-3 py-1 rounded-full border text-sm"
-      [class.bg-slate-900]="selectedCategory() === c" [class.text-white]="selectedCategory() === c"
-      (click)="pickCategory(c)">{{ c }}</button>
+    <button class="px-4 py-1.5 rounded-full border border-stone-300 bg-white text-sm transition"
+      [class.chip-on]="selectedCategory() === c" (click)="pickCategory(c)">{{ c }}</button>
   }
 </div>
 
 @if (query()) {
-  <p class="text-sm text-slate-600 mb-4">
-    Results for "<b>{{ query() }}</b>" <button class="text-emerald-700 underline ml-2" (click)="clearSearch()">clear</button>
+  <p class="text-sm text-stone-600 mb-4">
+    Results for "<b>{{ query() }}</b>" <button class="link-edit ml-2" (click)="clearSearch()">clear</button>
   </p>
 }
 
 <!-- product cards -->
-<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-  @for (g of visibleGroceries(); track g.id) {
-    <div class="bg-white border rounded-lg p-4 flex flex-col hover:shadow-lg transition">
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
+  @for (g of visibleGroceries(); track g.id; let i = $index) {
+    <div class="card lift rise p-3.5 flex flex-col" [style.animation-delay.ms]="i * 60">
       <!-- click photo or name -> product page /product/{id} -->
       <a [routerLink]="['/product', g.id]" class="flex flex-col cursor-pointer">
-        @if (image(g.id)) {
-          <img class="h-36 w-full object-cover rounded-md mb-3" [src]="image(g.id)" [alt]="g.name" loading="lazy" />
-        } @else {
-          <div class="h-36 flex items-center justify-center text-6xl bg-slate-50 rounded-md mb-3">{{ icon(g.category) }}</div>
-        }
-        <span class="text-xs text-slate-500 uppercase">{{ g.category }}</span>
-        <h3 class="font-semibold text-slate-900 hover:text-emerald-700 hover:underline">{{ g.name }}</h3>
+        <div class="h-36 rounded-xl mb-3" style="background: linear-gradient(135deg, #f3eee2, #e9e2d0)"></div>
+        <span class="text-xs text-stone-500">{{ g.category }}</span>
+        <h3 class="font-semibold text-[15px] hover:underline mb-2">{{ g.name }}</h3>
       </a>
-      <p class="text-lg font-bold mt-1">{{ g.price | currency: 'INR' }} <span class="text-sm font-normal text-slate-500">/ {{ g.unit }}</span></p>
+
+      <div class="flex justify-between items-center">
+        <span class="num text-lg">{{ g.price | currency: 'INR' }} <span class="text-xs font-normal text-stone-500">/ {{ g.unit }}</span></span>
+        @if (available(g.id) == 0) {
+          <span class="pill pill-out">Out of stock</span>
+        } @else if (available(g.id) < 10) {
+          <span class="pill pill-low">Only {{ available(g.id) }} left</span>
+        } @else {
+          <span class="pill pill-ok">In stock {{ available(g.id) }}</span>
+        }
+      </div>
 
       @if (available(g.id) > 0) {
-        <p class="text-xs text-emerald-700 mb-3">In stock ({{ available(g.id) }})</p>
-        <button class="mt-auto bg-amber-400 hover:bg-amber-500 rounded-full py-1.5 text-sm font-semibold" (click)="addToCart(g)">Add to Cart</button>
+        <button class="btn-ink mt-3 py-2.5 text-sm" (click)="addToCart(g)">Add to cart</button>
       } @else {
-        <p class="text-xs text-red-600 mb-3">Out of stock</p>
-        <button class="mt-auto bg-slate-200 text-slate-500 rounded-full py-1.5 text-sm" disabled>Add to Cart</button>
+        <button class="btn-ink mt-3 py-2.5 text-sm" disabled>Add to cart</button>
       }
     </div>
   } @empty {
-    <p class="text-slate-500">No products found.</p>
+    <p class="text-stone-500">No products found.</p>
   }
 </div>
